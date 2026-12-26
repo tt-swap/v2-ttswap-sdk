@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/ttswap/v2-ttswap-frontend/master/src/assets/logo.svg" width="76" alt="TTSwap"></p>
+<p align="center"><img src="assets/logo.png" width="80" alt="TTSwap"></p>
 
 # TTSwap V2 SDK (`@ttswap/v2-sdk`)
 
