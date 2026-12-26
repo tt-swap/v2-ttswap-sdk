@@ -2,6 +2,34 @@
   "name": "@ttswap/v2-sdk",
   "version": "0.1.0",
   "description": "Framework-agnostic TypeScript SDK for TTSwap V2 (Swap, Concentrated Liquidity, Multi-Token Assets, Indexer & OpenPrice)",
+  "author": "TTSwap <bussiness@ttswap.io>",
+  "homepage": "https://ttswap.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ttswap/v2-ttswap-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ttswap/v2-ttswap-sdk/issues"
+  },
+  "keywords": [
+    "ttswap",
+    "dex",
+    "defi",
+    "amm",
+    "concentrated-liquidity",
+    "ethereum",
+    "viem",
+    "erc6909",
+    "erc1155",
+    "sdk",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": false,
   "license": "MIT",
@@ -47,7 +75,9 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "README_CN.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsup",
