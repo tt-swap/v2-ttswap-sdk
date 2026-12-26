@@ -129,6 +129,7 @@ export function encodeCompactInvest(
   if (
     !fitsInt24(floor) ||
     !fitsInt24(ceiling) ||
+    floor >= ceiling ||
     !fitsUint128(quantityMax) ||
     !fitsUint64(valueMax) ||
     !fitsUint64(minShare) ||
@@ -162,6 +163,7 @@ export function encodeCompactInvestDebt(
   if (
     !fitsInt24(floor) ||
     !fitsInt24(ceiling) ||
+    floor >= ceiling ||
     !fitsUint128(quantityMax) ||
     !fitsUint64(minShare) ||
     !fitsNonZeroUint32(deadline)
@@ -187,6 +189,7 @@ export function encodeCompactDivest(
   if (
     !fitsInt24(floor) ||
     !fitsInt24(ceiling) ||
+    floor >= ceiling ||
     !fitsUint64(burn) ||
     !fitsUint128(minQuantity) ||
     !fitsUint64(minValue) ||
@@ -221,6 +224,7 @@ export function encodeCompactDivestDebt(
   if (
     !fitsInt24(floor) ||
     !fitsInt24(ceiling) ||
+    floor >= ceiling ||
     !fitsUint64(burn) ||
     !fitsUint128(minQuantity) ||
     !fitsUint64(maxDebt) ||
@@ -247,6 +251,7 @@ export function encodeCompactDivestAndRepay(
   if (
     !fitsInt24(floor) ||
     !fitsInt24(ceiling) ||
+    floor >= ceiling ||
     !fitsUint64(burn) ||
     !fitsUint128(sellQuantity) ||
     !fitsUint128(minNetQuantity) ||
@@ -280,4 +285,13 @@ export function encodeCompactReceiptTransfer(
   return encodePacked(["uint8", "address", "uint128"], [op, tokenOrZero, amount]);
 }
 
+export function encodeCompactDeposit6909(token: Address, amount: bigint): Hex | null {
+  return encodeCompactReceiptTransfer(GATEWAY_OP.DEPOSIT_6909, token, amount);
+}
+
+export function encodeCompactWithdraw6909(token: Address, amount: bigint): Hex | null {
+  return encodeCompactReceiptTransfer(GATEWAY_OP.WITHDRAW_6909, token, amount);
+}
+
+export const COMPACT_VALUE_ADDRESS: Address = zeroAddress;
 export const VALUE_RECEIPT_COMPACT_ADDRESS = zeroAddress;

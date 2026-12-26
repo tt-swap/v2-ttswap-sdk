@@ -283,6 +283,14 @@ export interface TokenIconInput {
   kind?: "token" | "value";
 }
 
+function parseTokenUid(uid: string | bigint | undefined): string | undefined {
+  if (typeof uid === "bigint") return uid >= 0n ? uid.toString() : undefined;
+  if (typeof uid !== "string") return undefined;
+  const trimmed = uid.trim();
+  if (!/^(?:\d+|0x[0-9a-fA-F]+)$/.test(trimmed)) return undefined;
+  return BigInt(trimmed).toString();
+}
+
 /** Ordered remote logo URLs matching `assets.<domain>/assets/{ttswap/blockchains,blockchains}/...`. */
 export function remoteTokenIconUrls(
   asset: TokenIconInput,
@@ -308,9 +316,9 @@ export function remoteTokenIconUrls(
         const checksum = getAddress(trimmed);
         if (isErc20) {
           path = `${slug}/assets/${checksum}/logo.png`;
-        } else if (asset.uid !== undefined) {
-          const uidStr = typeof asset.uid === "bigint" ? asset.uid.toString() : BigInt(asset.uid).toString();
-          path = `${slug}/assets/${checksum}/${uidStr}/logo.png`;
+        } else {
+          const uidStr = parseTokenUid(asset.uid);
+          if (uidStr !== undefined) path = `${slug}/assets/${checksum}/${uidStr}/logo.png`;
         }
       }
     }
