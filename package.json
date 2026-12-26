@@ -75,6 +75,7 @@
   },
   "files": [
     "dist",
+    "assets/logo.png",
     "README.md",
     "README_CN.md",
     "LICENSE"
